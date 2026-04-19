@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+
+    <!-- HUD: score, high score, level -->
+    <div id="hud">
+      <div class="stat">
+        <div class="stat-label">Score</div>
+        <div class="stat-val" id="score">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">High Score</div>
+        <div class="stat-val" id="hi">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Level</div>
+        <div class="stat-val" id="level">1</div>
+      </div>
+    </div>
+
+    <!-- Game Canvas -->
+    <div id="canvas-wrap">
+      <canvas id="c" width="420" height="420"></canvas>
+
+      <!-- Start / Game Over overlay -->
+      <div id="overlay">
+        <h2 id="ov-title">Snake</h2>
+        <p id="ov-sub">Use arrow keys or buttons below</p>
+        <div class="score-big" id="ov-score" style="display:none"></div>
+        <button id="start-btn">Play</button>
+      </div>
+    </div>
+
+    <!-- On-screen D-pad for mobile -->
+    <div id="controls">
+      <div class="ctrl-row">
+        <button class="ctrl-btn" data-dir="UP">▲</button>
+      </div>
+      <div class="ctrl-row">
+        <button class="ctrl-btn" data-dir="LEFT">◀</button>
+        <button class="ctrl-btn" data-dir="DOWN">▼</button>
+        <button class="ctrl-btn" data-dir="RIGHT">▶</button>
+      </div>
+    </div>
+
+    <div id="hint">Press arrow keys or tap buttons to play</div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

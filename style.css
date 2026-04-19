@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 0;
+  background: linear-gradient(135deg, #0a0015 0%, #000d1a 40%, #001a0d 100%);
+  font-family: 'Orbitron', monospace;
+}
+
+/* ── Root layout ── */
+#game-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+
+/* ── Floating background particles ── */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.p {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-80px) scale(1); opacity: 0; }
+}
+
+/* ── Ambient glow behind everything ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(120, 0, 255, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 255, 128, 0.07) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HUD bar ── */
+#hud {
+  display: flex;
+  gap: 12px;
+  width: 440px;
+  position: relative;
+  z-index: 2;
+}
+
+.stat {
+  flex: 1;
+  padding: 8px 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s,  0.3s;
+}
+
+.stat.pulse {
+  border-color: rgba(0, 255, 128, 0.5);
+  background: rgba(0, 255, 128, 0.08);
+}
+
+.stat-label {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: 'Orbitron', monospace;
+}
+
+.stat-val {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'Orbitron', monospace;
+  background: linear-gradient(90deg, #00ff88, #00cfff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform 0.15s;
+}
+
+.stat-val.pop {
+  transform: scale(1.35);
+}
+
+/* ── Canvas wrapper ── */
+#canvas-wrap {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  overflow: hidden;
+  box-shadow:
+    0 0 40px rgba(0, 255, 136, 0.08),
+    inset 0 0 60px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+canvas {
+  display: block;
+}
+
+/* Death shake animation */
+canvas.shake {
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%,  100% { transform: translateX(0); }
+  20%        { transform: translateX(-6px); }
+  40%        { transform: translateX(6px); }
+  60%        { transform: translateX(-4px); }
+  80%        { transform: translateX(4px); }
+}
+
+/* ── Overlay (start / game over) ── */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.4s;
+}
+
+#overlay h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00ff88, #00cfff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+  letter-spacing: 0.06em;
+  animation: glow-text 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-text {
+  from { filter: drop-shadow(0 0 6px #00ff88); }
+  to   { filter: drop-shadow(0 0 16px #00cfff); }
+}
+
+#overlay p {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 20px;
+  font-family: monospace;
+  letter-spacing: 0.08em;
+}
+
+.score-big {
+  font-family: 'Orbitron', monospace;
+  font-size: 48px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ffa657, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 4px 0 16px;
+}
+
+/* ── Play / Retry button ── */
+#start-btn {
+  padding: 12px 44px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #00ff88, #00cfff);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 24px rgba(0, 255, 136, 0.35);
+}
+
+#start-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 36px rgba(0, 255, 136, 0.55);
+}
+
+#start-btn:active {
+  transform: scale(0.97);
+}
+
+/* ── Combo text ── */
+#combo {
+  height: 22px;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  color: #ffa657;
+  letter-spacing: 0.08em;
+  transition: opacity 0.3s;
+  z-index: 2;
+  position: relative;
+}
+
+/* ── D-pad controls ── */
+#controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.ctrl-row {
+  display: flex;
+  gap: 6px;
+}
+
+.ctrl-btn {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  transition:  0.1s, border-color 0.1s, transform 0.1s, color 0.1s;
+  user-select: none;
+}
+
+.ctrl-btn:active,
+.ctrl-btn.lit {
+  background: rgba(0, 255, 136, 0.15);
+  border-color: rgba(0, 255, 136, 0.5);
+  color: #00ff88;
+  transform: scale(0.91);
+}
+
+/* ── Hint text ── */
+#hint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.18);
+  letter-spacing: 0.08em;
+  font-family: monospace;
+  position: relative;
+  z-index: 2;
+}
